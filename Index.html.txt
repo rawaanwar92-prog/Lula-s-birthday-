@@ -1,0 +1,136 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Countdown 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Background container */
+    #background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    #background img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    #background img.active {
+      opacity: 1;
+    }
+
+    /* Rotate only the baby picture */
+    #baby {
+      transform: rotate(90deg); /* change to -90 if it rotates the wrong way */
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 10px black;
+    }
+    #countdown {
+      font-size: 2em;
+      font-weight: bold;
+      margin-top: 20px;
+      text-shadow: 2px 2px 10px black;
+    }
+    .extra-text {
+      margin-top: 15px;
+      font-size: 1.6em;
+      font-style: italic;
+      color: #ffe6f2;
+      text-shadow: 2px 2px 10px black;
+    }
+    .heart {
+      font-size: 5em;
+      color: red;
+      animation: heartbeat 1s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 1.8em;
+      font-weight: bold;
+      animation: glow 2s infinite, bounce 2s infinite;
+      text-shadow: 0 0 20px #ff66b2;
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #ff4d88, 0 0 10px #ff1a66; }
+      50% { text-shadow: 0 0 20px #ff99c2, 0 0 30px #ff4da6; }
+      100% { text-shadow: 0 0 5px #ff4d88, 0 0 10px #ff1a66; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="background">
+    <img id="baby" src="baby.jpg" class="active">
+    <img id="hands" src="hands.jpg">
+  </div>
+
+  <h1>🎂 Countdown to My Love's Birthday 🎂</h1>
+  <div class="heart">❤️</div>
+  <div id="countdown"></div>
+  <div class="extra-text">To my favorite person birthday 💕</div>
+  <div id="message">Xoshmaweyt es3aj gyan❤️❤️</div>
+
+  <script>
+    // Countdown
+    const birthday = new Date("Sep 4, 2025 00:00:00").getTime();
+    const timer = setInterval(function() {
+      const now = new Date().getTime();
+      const distance = birthday - now;
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById("countdown").innerHTML =
+        days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+      if (distance < 0) {
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML = "🎉 Happy Birthday Love! 🎉";
+      }
+    }, 1000);
+
+    // Slideshow
+    const images = document.querySelectorAll("#background img");
+    let index = 0;
+    setInterval(() => {
+      images[index].classList.remove("active");
+      index = (index + 1) % images.length;
+      images[index].classList.add("active");
+    }, 10000); // change image every 10s
+  </script>
+</body>
+</html>
